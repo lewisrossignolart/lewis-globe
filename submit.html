@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add your photo · Where Lewis's art lives</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<style>
+.form{max-width:600px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+label{display:block;font:600 14px system-ui,sans-serif;margin:14px 0 5px}
+label small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],textarea{width:100%;font:16px system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf9}
+input[type=file]{font:14px system-ui,sans-serif}
+.check{display:flex;gap:10px;align-items:flex-start;font:14px/1.45 system-ui,sans-serif;margin-top:18px}
+.check input{margin-top:3px;width:18px;height:18px;flex:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+button.btn{border:0;cursor:pointer;margin-top:20px;width:100%}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#b3372a;font:14px system-ui,sans-serif;margin-top:12px;min-height:1em}
+#pv{display:none;max-width:100%;max-height:220px;border-radius:10px;margin-top:10px}
+.hint2{font:12px system-ui,sans-serif;color:var(--muted);margin-top:4px}
+.note{max-width:600px;margin:18px auto;background:#fbf4e4;border:1px solid #ead9aa;border-radius:12px;padding:14px 16px;font:14px/1.5 system-ui,sans-serif}
+.note h3{margin:0 0 6px;font-size:14px}.note ul{margin:6px 0 0;padding-left:18px}
+.ok{display:none;text-align:center;padding:30px 10px}
+.back{color:var(--ink);display:block;text-align:center;margin-top:20px;font:14px system-ui,sans-serif}
+</style></head>
+<body>
+
+<div class="banner" id="demoBanner" hidden>DEMO MODE: nothing you type or upload is stored or sent anywhere.</div>
+<main class="wrap">
+  <header class="intro"><p class="eyebrow">Lewis Rossignol</p><h1>Add your photo</h1>
+  <p class="lede">Show us where your print lives. Lewis looks at every photo before it goes on the globe.</p></header>
+
+  <form class="form" id="f" novalidate>
+    <label for="photo">Photo of the art in your home <small>(JPG, PNG or iPhone photo, up to 8 MB)</small></label>
+    <input id="photo" type="file" accept="image/jpeg,image/png,image/heic,image/heif,.heic,.heif" required>
+    <img id="pv" alt="Preview of your photo">
+    <div class="hint2">Your photo is shrunk and any hidden location data is removed before it leaves your device.</div>
+    <div class="row">
+      <div><label for="name">First name or nickname <small>(optional)</small></label><input id="name" name="name" type="text" maxlength="30" autocomplete="given-name"></div>
+      <div><label for="caption">Short caption <small>(optional)</small></label><input id="caption" name="caption" type="text" maxlength="140"></div>
+    </div>
+    <div class="row">
+      <div><label for="city">City</label><input id="city" name="city" type="text" maxlength="60" required autocomplete="address-level2"></div>
+      <div><label for="country">Country</label><input id="country" name="country" type="text" maxlength="60" required autocomplete="country-name"></div>
+    </div>
+    <div class="hint2">City only, please. Never a street address.</div>
+    <label for="email">Your email <small>(optional. Only so Lewis can say thanks. It is never shown.)</small></label>
+    <input id="email" name="email" type="email" maxlength="120" autocomplete="email">
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="check"><input type="checkbox" id="consent" required><span>I took this photo, or I have permission to share it. I agree that the photo and my city (with my first name or nickname, if I gave one) will be shown publicly on lewisrossignolart.com. I can ask Lewis to remove it at any time.</span></label>
+    <div id="ts" class="cf-turnstile" style="margin-top:16px"></div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit" id="send">Send my photo</button>
+  </form>
+  <div class="form ok" id="ok"><h2>Thank you!</h2><p id="okmsg">Lewis will take a look. If he approves it, your pin appears on the globe within a few minutes.</p></div>
+  <a class="back" id="back" href="index.html">← Back to the globe</a>
+</main>
+<script src="config.js"></script>
+<script src="submit.js"></script></body></html>

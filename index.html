@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where Lewis's art lives</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/amatica-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="exampleBanner" class="banner" hidden>EXAMPLE DATA: these pins and photos are placeholders for the draft, not real buyers.</div>
+
+<main class="wrap">
+  <header class="intro" id="intro">
+    <p class="eyebrow">Lewis Rossignol</p>
+    <h1>Where Lewis's art lives</h1>
+    <p class="lede">Prints travel. Drag the globe, pick a pin, and see how collectors have hung them at home.</p>
+  </header>
+
+  <section class="stage" aria-label="Buyer photo globe">
+    <div class="globe-col">
+      <div id="globeWrap" class="globe-wrap">
+        <div id="globe" aria-hidden="true"></div>
+        <div id="loading" class="loading">Loading the globe…</div>
+        <div class="hint" id="dragHint">Drag to turn · tap a pin</div>
+      </div>
+      <p class="counter" id="counter" aria-live="polite">&nbsp;</p>
+    </div>
+
+    <aside class="panel" id="panel" aria-live="polite">
+      <div class="empty" id="empty">
+        <div class="empty-frame"></div>
+        <p>Choose a pin on the globe to see a buyer's photo.</p>
+      </div>
+      <figure class="card" id="card" hidden>
+        <div class="photo"><img id="photo" alt="" decoding="async"><span class="tag" id="exTag" hidden>EXAMPLE</span></div>
+        <figcaption>
+          <h2 id="place"></h2>
+          <p id="caption" class="caption"></p>
+          <p id="by" class="by"></p>
+          <div class="pager" id="pager" hidden>
+            <button type="button" id="prev" aria-label="Previous photo">‹</button>
+            <span id="pageNum"></span>
+            <button type="button" id="next" aria-label="Next photo">›</button>
+          </div>
+        </figcaption>
+      </figure>
+    </aside>
+  </section>
+
+  <nav class="cities" aria-label="Choose a city" id="cities"></nav>
+
+  <div class="cta">
+    <a class="btn" id="addBtn" href="submit.html" target="_blank" rel="noopener">Add your photo</a>
+    <p>Bought a print? Send a photo of it on your wall. Lewis looks at every photo before it goes on the globe.</p>
+  </div>
+
+  <footer class="foot">
+    Pins show the city only, never a street address. Globe by <a href="https://globe.gl" target="_blank" rel="noopener">globe.gl</a> and <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT license). Country outlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain).
+  </footer>
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>

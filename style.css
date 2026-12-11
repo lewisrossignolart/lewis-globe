@@ -57,7 +57,10 @@ h2{font-size:27px;margin:0 0 4px;line-height:1.2}
 .pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;font-size:17px;color:var(--muted);border-top:2px solid var(--line);padding-top:12px}
 .pager button{width:40px;height:40px;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;transition:color .15s,background .15s}
 .pager button svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.tip{font-size:16px;padding:1px 10px;background:var(--paper);color:var(--ink);white-space:nowrap}
+.tip{font-size:16px;padding:4px 12px 5px;background:var(--paper);color:var(--ink);white-space:nowrap;border-width:3px;border-image-width:3px}
+/* globe.gl wraps the city label in its own tooltip box with a dark translucent background and padding,
+   which showed as a thick grey second border around the ink frame. Clear it so only the single thin ink line shows. */
+.scene-container .float-tooltip-kap{background:transparent;padding:0;border:0;border-radius:0;box-shadow:none}
 
 .cities{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px 0 0}
 .cities button,.btn2{font-size:18px;background:transparent;color:var(--ink);padding:3px 14px;cursor:pointer;transition:color .15s,background .15s;line-height:1.3}

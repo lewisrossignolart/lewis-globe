@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Where Lewis's art lives</title>
 <meta name="robots" content="noindex">
-<link rel="preload" href="fonts/amatica-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="color-scheme" content="light">
+<script>(function(){try{if(/[?&]embed=1/.test(location.search)||window.self!==window.top)document.documentElement.className+=' embed'}catch(e){document.documentElement.className+=' embed'}})()</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -23,8 +24,9 @@
     <div class="globe-col">
       <div id="globeWrap" class="globe-wrap">
         <div id="globe" aria-hidden="true"></div>
+        <svg id="limb" viewBox="-110 -110 220 220" aria-hidden="true"><path id="limbA" d=""/><path id="limbB" d=""/></svg>
         <div id="loading" class="loading">Loading the globe…</div>
-        <div class="hint" id="dragHint">Drag to turn · tap a pin</div>
+        <div class="hint" id="dragHint">Drag to turn, tap a pin</div>
       </div>
       <p class="counter" id="counter" aria-live="polite">&nbsp;</p>
     </div>
@@ -41,9 +43,9 @@
           <p id="caption" class="caption"></p>
           <p id="by" class="by"></p>
           <div class="pager" id="pager" hidden>
-            <button type="button" id="prev" aria-label="Previous photo">‹</button>
+            <button type="button" id="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 L8 12.2 L15.4 19.5"/></svg></button>
             <span id="pageNum"></span>
-            <button type="button" id="next" aria-label="Next photo">›</button>
+            <button type="button" id="next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 L16 12.2 L8.6 19.5"/></svg></button>
           </div>
         </figcaption>
       </figure>
@@ -58,7 +60,7 @@
   </div>
 
   <footer class="foot">
-    Pins show the city only, never a street address. Globe by <a href="https://globe.gl" target="_blank" rel="noopener">globe.gl</a> and <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT license). Country outlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain).
+    Pins show the city only, never a street address. Globe by <a href="https://globe.gl" target="_blank" rel="noopener">globe.gl</a> and <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> under the MIT license. Country outlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> public domain.
   </footer>
 </main>
 

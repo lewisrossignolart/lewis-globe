@@ -29,7 +29,7 @@
       if(c.width<300||c.height<300){err('That photo is a bit small. Please use one at least 300 pixels wide.');this.value='';return}
       blob=b; $('pv').src=URL.createObjectURL(b); $('pv').style.display='block';
     }catch(e){
-      err('We could not open that photo here. If it is an iPhone HEIC photo, try choosing it again from Photos on your phone (it converts automatically), or save it as JPG first.');
+      err('We could not open that photo here. If it is an iPhone HEIC photo, try choosing it again from Photos on your phone, where it converts automatically, or save it as JPG first.');
       this.value='';
     }
   });

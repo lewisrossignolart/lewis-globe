@@ -1,9 +1,9 @@
-/* Buyer Photo Globe (DRAFT). Data: data/pins.json. Library: globe.gl (MIT), loaded on demand. */
+/* Buyer Photo Globe. Data: data/pins.json. Library: globe.gl (MIT), loaded on demand. */
 (function(){
   var qs=new URLSearchParams(location.search);
-  if(qs.get('embed')==='1'){document.body.classList.add('embed');var ab=document.getElementById('addBtn');ab.href='submit.html?embed=1';ab.target='_self'}
+  if(qs.get('embed')==='1'||document.documentElement.classList.contains('embed')){document.documentElement.classList.add('embed');var ab=document.getElementById('addBtn');ab.href='submit.html?embed=1';ab.target='_self'}
   var $=function(id){return document.getElementById(id)};
-  var INK='#211d1a', ACCENT='#c4452c';
+  var INK='#0D0B0B', ACCENT='#C1110C', LAND='#6A6359';
   if(window.INLINE&&window.INLINE['submit.html']){var a=document.getElementById('addBtn');a.href=URL.createObjectURL(new Blob([window.INLINE['submit.html']],{type:'text/html'}))}
   var esc=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var cities=[], active=null, idx=0, globe=null, idleTimer=null;
@@ -44,23 +44,25 @@
       var el=$('globe');
       globe=Globe()(el)
         .backgroundColor('rgba(0,0,0,0)')
-        .showGlobe(true).showAtmosphere(true).atmosphereColor('#d9c9a8').atmosphereAltitude(0.12)
+        .showGlobe(true).showAtmosphere(false)
         .hexPolygonsData(land).hexPolygonResolution(3).hexPolygonMargin(0.35)
-        .hexPolygonColor(function(){return '#8c7e66'})
+        .hexPolygonColor(function(){return LAND})
         .pointsData(cities).pointLat('lat').pointLng('lng').pointAltitude(0.07).pointRadius(small?1.0:0.7)
         .pointColor(function(c){return c===active?INK:ACCENT}).pointResolution(10)
-        .pointLabel(function(c){return '<div style="font:13px system-ui;padding:3px 8px;background:#211d1a;color:#fff;border-radius:6px">'+esc(c.city)+'</div>'})
+        .pointLabel(function(c){return '<div class="tip">'+esc(c.city)+'</div>'})
         .onPointClick(function(c){select(c,true)})
-        .ringsData([]).ringColor(function(){return function(t){return 'rgba(196,69,44,'+(1-t)+')'}})
+        .ringsData([]).ringColor(function(){return function(t){return 'rgba(193,17,12,'+(1-t)+')'}})
         .ringMaxRadius(4).ringPropagationSpeed(2).ringRepeatPeriod(1100);
-      var m=globe.globeMaterial(); m.color.set('#efe6d3'); m.emissive.set('#d8cbb0'); m.emissiveIntensity=0.55; m.shininess=0;
+      // The sphere itself is invisible (writes depth only) so the page's paper shows through; it just hides the far side of the land dots.
+      var m=globe.globeMaterial(); m.colorWrite=false; m.needsUpdate=true;
       var rd=globe.renderer(); rd.setPixelRatio(Math.min(window.devicePixelRatio||1,small?1.5:2));
       var ctl=globe.controls(); ctl.enableZoom=false; ctl.enablePan=false;
       ctl.autoRotate=!window.matchMedia('(prefers-reduced-motion:reduce)').matches; ctl.autoRotateSpeed=0.45;
+      ctl.addEventListener('change',limb);
       ctl.addEventListener('start',function(){ctl.autoRotate=false;clearTimeout(idleTimer);$('dragHint').classList.add('gone')});
       ctl.addEventListener('end',function(){resumeLater()});
       globe.pointOfView({lat:30,lng:-40,altitude:small?3.0:2.3});
-      fit();
+      fit(); limb();
       new ResizeObserver(fit).observe($('globeWrap'));
       $('loading').classList.add('done');
       // pause when off-screen
@@ -69,7 +71,17 @@
       }).observe($('globeWrap'));
     }).catch(function(){ $('loading').textContent='The globe could not load. Pick a city below instead.'; });
   }
-  function fit(){var w=$('globeWrap');globe&&globe.width(w.clientWidth).height(w.clientHeight)}
+  function fit(){var w=$('globeWrap');globe&&globe.width(w.clientWidth).height(w.clientHeight);limb()}
+  // Hand-drawn ink outline around the globe (two slightly wobbly loops), sized to match the 3D sphere's edge on screen.
+  function loop(ph,off,start){var d='',n=140,tot=Math.PI*2+0.22;for(var i=0;i<=n;i++){var t=start+tot*i/n,r=100+off+0.9*Math.sin(3*t+ph)+0.7*Math.sin(7*t+2*ph)+0.4*Math.sin(13*t+ph);d+=(i?'L':'M')+(r*Math.cos(t)).toFixed(2)+' '+(r*Math.sin(t)).toFixed(2)}return d}
+  var limbDrawn=false;
+  function limb(){
+    var s=$('limb'); if(!s||!globe) return;
+    if(!limbDrawn){$('limbA').setAttribute('d',loop(0.6,0,-1.2));$('limbB').setAttribute('d',loop(2.4,0.7,1.7));limbDrawn=true}
+    var cam=globe.camera(), h=globe.height(), dist=cam.position.length(); if(!h||dist<=100) return;
+    var rpx=(h/2)*Math.tan(Math.asin(100/dist))/Math.tan(cam.fov*Math.PI/360), size=rpx*2.2;
+    s.style.width=s.style.height=size+'px'; s.style.margin=(-size/2)+'px 0 0 '+(-size/2)+'px'; s.style.visibility='visible';
+  }
   function resumeLater(){clearTimeout(idleTimer);idleTimer=setTimeout(function(){
     if(globe&&!active&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches) globe.controls().autoRotate=true},4000)}
 
@@ -93,7 +105,7 @@
     $('exTag').hidden=!p.example;
     $('place').textContent=[c.city,c.region,c.country].filter(Boolean).join(', ');
     $('caption').textContent=p.caption||'';
-    $('by').textContent=[p.display_name,p.print_title].filter(Boolean).join(' · ');
+    $('by').textContent=[p.display_name,p.print_title].filter(Boolean).join(' - ');
     var multi=c.photos.length>1; $('pager').hidden=!multi;
     if(multi) $('pageNum').textContent=(idx+1)+' of '+c.photos.length;
     var card=$('card'); card.style.animation='none'; void card.offsetWidth; card.style.animation='';

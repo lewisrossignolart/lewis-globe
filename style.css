@@ -15,7 +15,7 @@ h1,h2,h3,p{font-weight:400}
 button,input,textarea,select{font-family:var(--font)}
 
 /* hand-drawn ink frame (square corners) */
-.frame,.card,.form,.hint,.tip,.cities button,.pager button,input[type=text],input[type=email],textarea,select,.btn,.btn2,input[type=file]::file-selector-button{
+.frame,.card,.form,.tip,.cities button,.pager button,input[type=text],input[type=email],textarea,select,.btn,.btn2,input[type=file]::file-selector-button{
   border:5px solid transparent;border-image:var(--frame) 30/5px/0 stretch;border-radius:0}
 input[type=text],input[type=email],textarea,select{border-width:4px;border-image-width:4px}
 
@@ -36,7 +36,7 @@ h1{font-size:clamp(30px,5.2vw,50px);line-height:1.15;margin:0 0 12px}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);transition:opacity .4s}
 .loading.done{opacity:0;pointer-events:none}
 .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:16px;letter-spacing:.04em;white-space:nowrap;
-  color:var(--muted);background:var(--paper);padding:2px 12px;pointer-events:none;transition:opacity .6s}
+  color:var(--muted);background:transparent;padding:0;pointer-events:none;transition:opacity .6s}
 .hint.gone{opacity:0}
 .counter{text-align:center;font-size:clamp(21px,3vw,28px);margin:14px 0 0}
 .counter b{color:var(--red);font-weight:400}

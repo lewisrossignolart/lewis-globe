@@ -3,6 +3,9 @@
   var CFG=window.GLOBE_CONFIG||{}, $=function(id){return document.getElementById(id)};
   var qs=new URLSearchParams(location.search), embed=qs.get('embed')==='1';
   if(embed){document.body.classList.add('embed');$('back').href='index.html?embed=1'}
+  // Hide the globe link while the globe is not live. config HIDE_GLOBE_LINKS: true hides it; ?hideGlobe=1 forces hide, ?hideGlobe=0 forces show.
+  var hg=qs.get('hideGlobe'), hideGlobe=hg==='1'?true:hg==='0'?false:CFG.HIDE_GLOBE_LINKS===true;
+  if(hideGlobe&&$('back')){$('back').hidden=true;$('back').style.display='none'}
   var demo=!CFG.WORKER_URL; if(demo) $('demoBanner').hidden=false;
   var blob=null, MAX_IN=8*1024*1024, MAX_EDGE=1600;
 

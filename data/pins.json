@@ -168,6 +168,18 @@
       "photo": "img/u-08eda6c7fed8c625.jpg",
       "caption": "",
       "display_name": "Mandy"
+    },
+    {
+      "id": "fcd8030f9e9563ef",
+      "src": "form",
+      "city": "Beaumont, Texas",
+      "region": "",
+      "country": "US",
+      "lat": 30.1,
+      "lng": -94.1,
+      "photo": "img/u-fcd8030f9e9563ef.jpg",
+      "caption": "In the place of honor only art classroom",
+      "display_name": "Kesha"
     }
   ]
 }

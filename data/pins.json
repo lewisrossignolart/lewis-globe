@@ -156,6 +156,18 @@
       "caption": "EXAMPLE: Perfect spot by the window.",
       "display_name": "Example buyer",
       "print_title": "Example print title"
+    },
+    {
+      "id": "08eda6c7fed8c625",
+      "src": "form",
+      "city": "Toledo",
+      "region": "",
+      "country": "United States",
+      "lat": 41.7,
+      "lng": -83.5,
+      "photo": "img/u-08eda6c7fed8c625.jpg",
+      "caption": "",
+      "display_name": "Mandy"
     }
   ]
 }

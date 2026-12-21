@@ -180,6 +180,18 @@
       "photo": "img/u-fcd8030f9e9563ef.jpg",
       "caption": "In the place of honor only art classroom",
       "display_name": "Kesha"
+    },
+    {
+      "id": "da456aff037fadb1",
+      "src": "form",
+      "city": "Lexington MA",
+      "region": "",
+      "country": "United States",
+      "lat": 38,
+      "lng": -84.6,
+      "photo": "img/u-da456aff037fadb1.jpg",
+      "caption": "The Wicked Cool AHT Kid",
+      "display_name": "Chris"
     }
   ]
 }
